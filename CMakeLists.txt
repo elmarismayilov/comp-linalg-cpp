@@ -9,12 +9,14 @@ find_package(Eigen3 REQUIRED NO_MODULE)
 
 add_library(comp_linalg
     src/triangular.cpp
+    src/lu.cpp
 )
 
 target_include_directories(comp_linalg PUBLIC include)
 target_link_libraries(comp_linalg PUBLIC Eigen3::Eigen)
 
-add_executable(run_tests
-    tests/test_triangular.cpp
-)
-target_link_libraries(run_tests PRIVATE comp_linalg)
+add_executable(test_triangular tests/test_triangular.cpp)
+target_link_libraries(test_triangular PRIVATE comp_linalg)
+
+add_executable(test_lu tests/test_lu.cpp)
+target_link_libraries(test_lu PRIVATE comp_linalg)
